@@ -5,6 +5,13 @@
 
     /** @typedef {import('$lib/types.js').EditorTab} EditorTab */
 
+    // crypto.randomUUID findes kun på https og localhost, så der er en reserve til http.
+    let idCounter = 0;
+    function newId() {
+        if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+        return `tab-${Date.now().toString(36)}-${(idCounter++).toString(36)}-${Math.random().toString(36).slice(2)}`;
+    }
+
     /** @type {EditorTab[]} */
     export let tabs = [];
 
@@ -114,7 +121,7 @@
         }
 
         let newTab = {
-            id: crypto.randomUUID(),
+            id: newId(),
             name,
             model: monaco.editor.createModel(code ?? defaultProtocol?.content ?? "", "javascript")
         }
