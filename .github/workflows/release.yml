@@ -5,6 +5,8 @@ on:
       - main
 jobs:
   build-and-push-to-ghcr:
+    # Kun i det oprindelige repo: forks har ikke PAT-nøglen.
+    if: github.repository == 'JonathanVil/protocol-visualizer'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
